@@ -20,7 +20,7 @@ header{height:88px;background:#fff;border-bottom:1px solid #e4edf4;display:flex;
 <div id="loginModal" class="modal hidden"><div class="mc login"><img src="assets/logo.png"><h2 style="color:#084a91">歡迎使用評分系統</h2><div class="mut">請輸入帳號與密碼</div><div class="field"><label>帳號</label><input id="uid" placeholder="judge01"></div><div class="field"><label>密碼</label><input id="pwd" type="password" onkeydown="if(event.key==='Enter')login()"></div><div style="display:flex;gap:8px;margin-top:17px"><button class="btn alt" style="flex:1" onclick="hideLogin()">取消</button><button class="btn" style="flex:2" onclick="login()">登入</button></div></div></div>
 <div id="scoreModal" class="modal hidden"></div><div id="toast" class="toast hidden"></div>
 <script>
-const API_URL='PASTE_YOUR_APPS_SCRIPT_WEB_APP_EXEC_URL_HERE';
+const API_URL='https://script.google.com/macros/s/AKfycbzsNni7W_X0GY_gxEmtFGlTx4V3NW7pHvMIII_c4rFNfy74qO21Zc6NKdbkIinnRnlDsQ/exec';
 let token=sessionStorage.getItem('cm_token')||'',data=null,tab='dashboard';
 const E=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function msg(t){let x=document.getElementById('toast');x.textContent=t;x.classList.remove('hidden');setTimeout(()=>x.classList.add('hidden'),2500)}
