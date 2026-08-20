@@ -60,8 +60,17 @@ async function P(b){
    cache:'no-store'
  });
  return parseApiResponse(res);
-},body:JSON.stringify(b)}).then(r=>r.json())}
-function showLogin(){document.getElementById('loginModal').classList.remove('hidden')}function hideLogin(){document.getElementById('loginModal').classList.add('hidden')}
+}
+function showLogin(){
+ const modal=document.getElementById('loginModal');
+ if(!modal){alert('找不到登入視窗元件');return;}
+ modal.classList.remove('hidden');
+ setTimeout(()=>document.getElementById('uid')?.focus(),50);
+}
+function hideLogin(){
+ const modal=document.getElementById('loginModal');
+ if(modal) modal.classList.add('hidden');
+}
 function badge(s){return s==='completed'?'<span class="badge done">已完成</span>':s==='draft'?'<span class="badge draft">草稿中</span>':'<span class="badge pending">未評分</span>'}
 function F(v){return v==null?'—':Number(v).toFixed(2)}
 async function loadPublic(){if(!okapi())return;try{let d=await G({action:'publicDashboard'});if(!d.ok)throw Error(d.error);let done=d.judges.reduce((a,x)=>a+x.completed,0),all=d.judges.reduce((a,x)=>a+x.total,0),pct=all?Math.round(done/all*100):0;document.getElementById('kpis').innerHTML=`<div class="kpi"><div class="n">${d.judges.length}</div><div class="mut">評審人數</div></div><div class="kpi"><div class="n">${pct}%</div><div class="mut">整體完成率</div></div><div class="kpi"><div class="n">${done} / ${all}</div><div class="mut">完成評分項目</div></div>`;document.getElementById('progress').innerHTML=d.judges.map(j=>`<div class="pc"><div class="row"><strong>${E(j.displayName)}</strong><span>${j.percent}%</span></div><div class="bar"><i style="width:${j.percent}%"></i></div><div class="mut" style="font-size:11px;margin-top:5px">完成 ${j.completed}｜草稿 ${j.draft}｜未評 ${j.pending}</div></div>`).join('')}catch(e){msg(e.message)}}
